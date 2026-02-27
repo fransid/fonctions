@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nature et Fonctions des Mots – 5ème | Fransid</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1a2744;
+    --gold: #c9922a;
+    --gold-light: #f0d080;
+    --cream: #fdf9f2;
+    --red: #c0392b;
+    --blue: #2563a8;
+    --light-blue: #e8f0fb;
+    --border: #d5c9b0;
+    --text: #2c2c2c;
+    --correct: #1a7a4a;
+    --wrong: #c0392b;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, var(--navy) 0%, #253560 60%, #1a2744 100%);
+    padding: 28px 40px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg, transparent, transparent 20px,
+      rgba(255,255,255,.02) 20px, rgba(255,255,255,.02) 40px
+    );
+  }
+  header img { height: 80px; object-fit: contain; filter: drop-shadow(0 2px 8px rgba(0,0,0,.4)); position: relative; }
+
+  .header-text { text-align: center; position: relative; }
+  .header-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.75rem;
+    color: var(--gold-light);
+    letter-spacing: .5px;
+    line-height: 1.25;
+  }
+  .header-sub {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    color: rgba(255,255,255,.7);
+    font-size: .95rem;
+    margin-top: 6px;
+  }
+  .header-author {
+    background: var(--gold);
+    color: white;
+    font-weight: 600;
+    font-size: .82rem;
+    padding: 4px 16px;
+    border-radius: 20px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 4px;
+    display: inline-block;
+  }
+
+  /* ── INTRO BAND ── */
+  .intro {
+    background: var(--navy);
+    color: white;
+    text-align: center;
+    padding: 10px 20px;
+    font-size: .88rem;
+    letter-spacing: .3px;
+  }
+  .intro span { color: var(--gold-light); font-weight: 600; }
+
+  /* ── MAIN ── */
+  main {
+    max-width: 820px;
+    margin: 36px auto 60px;
+    padding: 0 20px;
+  }
+
+  /* ── SECTION TITLE ── */
+  .section-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--navy);
+    border-left: 4px solid var(--gold);
+    padding-left: 12px;
+    margin: 36px 0 18px;
+    letter-spacing: .3px;
+  }
+
+  /* ── QUESTION CARD ── */
+  .q-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.05);
+    transition: box-shadow .2s;
+    animation: fadeUp .4s ease both;
+  }
+  .q-card:hover { box-shadow: 0 4px 16px rgba(26,39,68,.1); }
+  @keyframes fadeUp {
+    from { opacity:0; transform: translateY(12px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+
+  .q-num {
+    display: inline-block;
+    background: var(--navy);
+    color: white;
+    font-weight: 700;
+    font-size: .78rem;
+    border-radius: 6px;
+    padding: 2px 10px;
+    margin-bottom: 10px;
+    letter-spacing: .5px;
+  }
+  .q-text {
+    font-family: 'Lora', serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 14px;
+  }
+  .q-text em {
+    font-style: italic;
+    color: var(--blue);
+    font-weight: 600;
+    text-decoration: underline dotted;
+  }
+
+  /* ── OPTIONS ── */
+  .options { display: flex; flex-direction: column; gap: 8px; }
+  .option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    padding: 8px 14px;
+    border-radius: 7px;
+    border: 1.5px solid var(--border);
+    background: var(--cream);
+    transition: all .18s;
+    font-size: .95rem;
+  }
+  .option:hover { border-color: var(--blue); background: var(--light-blue); }
+  .option input[type="radio"] { accent-color: var(--navy); width: 16px; height: 16px; }
+  .option.correct { border-color: var(--correct); background: #e8f8ee; color: var(--correct); font-weight: 600; }
+  .option.wrong   { border-color: var(--wrong);   background: #fdecea; color: var(--wrong); text-decoration: line-through; }
+
+  /* ── FEEDBACK ── */
+  .feedback { display: none; font-size: .85rem; margin-top: 10px; padding: 8px 12px; border-radius: 6px; font-family: 'Lora', serif; font-style: italic; }
+  .feedback.show { display: block; }
+  .feedback.ok  { background: #e8f8ee; color: var(--correct); border-left: 3px solid var(--correct); }
+  .feedback.bad { background: #fdecea; color: var(--wrong);   border-left: 3px solid var(--wrong); }
+
+  /* ── OPEN QUESTIONS ── */
+  .open-input {
+    width: 100%;
+    border: 1.5px solid var(--border);
+    border-radius: 7px;
+    padding: 10px 14px;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: .95rem;
+    background: var(--cream);
+    resize: vertical;
+    min-height: 64px;
+    transition: border-color .2s;
+  }
+  .open-input:focus { outline: none; border-color: var(--blue); background: white; }
+  .check-open {
+    margin-top: 8px;
+    background: var(--navy);
+    color: white;
+    border: none;
+    padding: 7px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: .85rem;
+    font-weight: 600;
+    letter-spacing: .4px;
+    transition: background .2s;
+  }
+  .check-open:hover { background: var(--blue); }
+
+  /* ── SCORE BAR ── */
+  #score-section {
+    text-align: center;
+    margin-top: 40px;
+    padding: 30px 24px;
+    background: white;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    box-shadow: 0 4px 20px rgba(0,0,0,.07);
+  }
+  #score-section h2 { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--navy); margin-bottom: 10px; }
+  #score-val { font-size: 2.8rem; font-weight: 700; color: var(--gold); font-family: 'Playfair Display', serif; }
+  #score-msg { margin-top: 8px; color: #555; font-style: italic; }
+  .progress-bar { height: 12px; border-radius: 10px; background: #e0ddd5; overflow: hidden; margin: 14px auto; max-width: 320px; }
+  .progress-fill { height: 100%; border-radius: 10px; background: linear-gradient(90deg, var(--navy), var(--blue)); transition: width .6s ease; }
+
+  .btn-submit {
+    display: block;
+    margin: 32px auto 0;
+    background: linear-gradient(135deg, var(--navy), var(--blue));
+    color: white;
+    border: none;
+    padding: 14px 48px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: .6px;
+    box-shadow: 0 4px 14px rgba(26,39,68,.25);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(26,39,68,.3); }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 18px;
+    font-size: .8rem;
+    color: #888;
+    border-top: 1px solid var(--border);
+  }
+
+  @media print {
+    .btn-submit, .check-open { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <img src="data:image/jpeg;base64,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" alt="Logo Fransid">
+  <div class="header-text">
+    <div class="header-title">Nature et Fonctions des Mots</div>
+    <div class="header-sub">Exercice de grammaire — Classe de 5<sup>ème</sup></div>
+    <div class="header-author">✦ Exercice de Sid Khalifa ✦</div>
+  </div>
+</header>
+
+<div class="intro">
+  <span>Consigne :</span> Lisez chaque phrase attentivement, puis répondez aux questions portant sur la <span>nature</span> (classe grammaticale) et la <span>fonction</span> des mots soulignés.
+</div>
+
+<main>
+
+<!-- ═══════════════════════════════════════════
+     PARTIE 1 – QCM : NATURE DES MOTS  (Q1–10)
+════════════════════════════════════════════ -->
+<div class="section-label">Partie 1 — Identifier la nature du mot (QCM)</div>
+
+<!-- Q1 -->
+<div class="q-card" style="animation-delay:.05s">
+  <span class="q-num">Question 1</span>
+  <p class="q-text">Dans la phrase : « <em>Le</em> chien court dans le jardin », quelle est la nature du mot souligné ?</p>
+  <div class="options" data-correct="b">
+    <label class="option"><input type="radio" name="q1" value="a"> Un pronom personnel</label>
+    <label class="option"><input type="radio" name="q1" value="b"> Un article défini</label>
+    <label class="option"><input type="radio" name="q1" value="c"> Un adjectif qualificatif</label>
+    <label class="option"><input type="radio" name="q1" value="d"> Une préposition</label>
+  </div>
+  <div class="feedback"></div>
+</div>
+
+<!-- Q2 -->
+<div class="q-card" style="animation-delay:.1s">
+  <span class="q-num">Question 2</span>
+  <p class="q-text">Dans la phrase : « Elle mange une <em>délicieuse</em> tarte », quelle est la nature du mot souligné ?</p>
+  <div class="options" data-correct="c">
+    <label class="option"><input type="radio" name="q2" value="a"> Un nom commun</label>
+    <label class="option"><input type="radio" name="q2" value="b"> Un adverbe</label>
+    <label class="option"><input type="radio" name="q2" value="c"> Un adjectif qualificatif</label>
+    <label class="option"><input type="radio" name="q2" value="d"> Un participe passé</label>
+  </div>
+  <div class="feedback"></div>
+</div>
+
+<!-- Q3 -->
+<div class="q-card" style="animation-delay:.15s">
+  <span class="q-num">Question 3</span>
+  <p class="q-text">Dans la phrase : « <em>Rapidement</em>, il ferma la porte », quelle est la nature du mot souligné ?</p>
+  <div class="options" data-correct="a">
+    <label class="option"><input type="radio" name="q3" value="a"> Un adverbe</label>
+    <label class="option"><input type="radio" name="q3" value="b"> Un adjectif qualificatif</label>
+    <label class="option"><input type="radio" name="q3" value="c"> Un nom commun</label>
+    <label class="option"><input type="radio" name="q3" value="d"> Une conjonction</label>
+  </div>
+  <div class="feedback"></div>
+</div>
+
+<!-- Q4 -->
+<div class="q-card" style="animation-delay:.2s">
+  <span class="q-num">Question 4</span>
+  <p class="q-text">Dans la phrase : « Nous allons <em>à</em> la piscine », quelle est la nature du mot souligné ?</p>
+  <div class="options" data-correct="d">
+    <label class="option"><input type="radio" name="q4" value="a"> Un adverbe</label>
+    <label class="option"><input type="radio" name="q4" value="b"> Un article</label>
+    <label class="option"><input type="radio" name="q4" value="c"> Un pronom</label>
+    <label class="option"><input type="radio" name="q4" value="d"> Une préposition</label>
+  </div>
+  <div class="feedback"></div>
+</div>
+
+<!-- Q5 -->
+<div class="q-card" style="animation-delay:.25s">
+  <span class="q-num">Question 5</span>
+  <p class="q-text">Dans la phrase : « <em>Il</em> lit un roman chaque soir », quelle est la nature du mot souligné ?</p>
+  <div class="options" data-correct="b">
+    <label class="option"><input type="radio" name="q5" value="a"> Un nom propre</label>
+    <label class="option"><input type="radio" name="q5" value="b"> Un pronom personnel</label>
+    <label class="option"><input type="radio" name="q5" value="c"> Un article défini</label>
+    <label class="option"><input type="radio" name="q5" value="d"> Un déterminant démonstratif</label>
+  </div>
+  <div class="feedback"></div>
+</div>
+
+<!-- Q6 -->
+<div class="q-card" style="animation-delay:.3s">
+  <span class="q-num">Question 6</span>
+  <p class="q-text">Dans la phrase : « Les enfants jouent <em>et</em> rient », quelle est la nature du mot souligné ?</p>
+  <div class="options" data-correct="c">
+    <label class="option"><input type="radio" name="q6" value="a"> Une préposition</label>
+    <label class="option"><input type="radio" name="q6" value="b"> Un adverbe</label>
+    <label class="option"><input type="radio" name="q6" value="c"> Une conjonction de coordination</label>
+    <label class="option"><input type="radio" name="q6" value="d"> Un pronom relatif</label>
+  </div>
+  <div class="feedback"></div>
+</div>
+
+<!-- Q7 -->
+<div class="q-card" style="animation-delay:.35s">
+  <span class="q-num">Question 7</span>
+  <p class="q-text">Dans la phrase : « <em>Cette</em> maison est très grande », quelle est la nature du mot souligné ?</p>
+  <div class="options" data-correct="a">
+    <label class="option"><input type="radio" name="q7" value="a"> Un déterminant démonstratif</label>
+    <label class="option"><input type="radio" name="q7" value="b"> Un adjectif qualificatif</label>
+    <label class="option"><input type="radio" name="q7" value="c"> Un pronom démonstratif</label>
+    <label class="option"><input type="radio" name="q7" value="d"> Un article indéfini</label>
+  </div>
+  <div class="feedback"></div>
+</div>
+
+<!-- Q8 -->
+<div class="q-card" style="animation-delay:.4s">
+  <span class="q-num">Question 8</span>
+  <p class="q-text">Dans la phrase : « Les élèves <em>travaillent</em> sérieusement », quelle est la nature du mot souligné ?</p>
+  <div class="options" data-correct="d">
+    <label class="option"><input type="radio" name="q8" value="a"> Un adjectif verbal</label>
+    <label class="option"><input type="radio" name="q8" value="b"> Un nom commun</label>
+    <label class="option"><input type="radio" name="q8" value="c"> Un adverbe</label>
+    <label class="option"><input type="radio" name="q8" value="d"> Un verbe conjugué</label>
+  </div>
+  <div class="feedback"></div>
+</div>
+
+<!-- Q9 -->
+<div class="q-card" style="animation-delay:.45s">
+  <span class="q-num">Question 9</span>
+  <p class="q-text">Dans la phrase : « Je pense <em>que</em> tu as raison », quelle est la nature du mot souligné ?</p>
+  <div class="options" data-correct="b">
+    <label class="option"><input type="radio" name="q9" value="a"> Un pronom relatif</label>
+    <label class="option"><input type="radio" name="q9" value="b"> Une conjonction de subordination</label>
+    <label class="option"><input type="radio" name="q9" value="c"> Un adverbe interrogatif</label>
+    <label class="option"><input type="radio" name="q9" value="d"> Une préposition</label>
+  </div>
+  <div class="feedback"></div>
+</div>
+
+<!-- Q10 -->
+<div class="q-card" style="animation-delay:.5s">
+  <span class="q-num">Question 10</span>
+  <p class="q-text">Dans la phrase : « <em>Paris</em> est la capitale de la France », quelle est la nature du mot souligné ?</p>
+  <div class="options" data-correct="c">
+    <label class="option"><input type="radio" name="q10" value="a"> Un nom commun</label>
+    <label class="option"><input type="radio" name="q10" value="b"> Un adjectif qualificatif</label>
+    <label class="option"><input type="radio" name="q10" value="c"> Un nom propre</label>
+    <label class="option"><input type="radio" name="q10" value="d"> Un pronom démonstratif</label>
+  </div>
+  <div class="feedback"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PARTIE 2 – QCM : FONCTIONS DES MOTS  (Q11–20)
+════════════════════════════════════════════ -->
+<div class="section-label">Partie 2 — Identifier la fonction du mot (QCM)</div>
+
+<!-- Q11 -->
+<div class="q-card" style="animation-delay:.55s">
+  <span class="q-num">Question 11</span>
+  <p class="q-text">Dans la phrase : « <em>Le chat</em> dort sur le canapé », quelle est la fonction du groupe de mots souligné ?</p>
+  <div class="options" data-correct="a">
+    <label class="option"><input type="radio" name="q11" value="a"> Sujet du verbe</label>
+    <label class="option"><input type="radio" name="q11" value="b"> Complément d'objet direct</label>
+    <label class="option"><input type="radio" name="q11" value="c"> Complément circonstanciel de lieu</label>
+    <label class="option"><input type="radio" name="q11" value="d"> Attribut du sujet</label>
+  </div>
+  <div class="feedback"></div>
+</div>
+
+<!-- Q12 -->
+<div class="q-card" style="animation-delay:.6s">
+  <span class="q-num">Question 12</span>
+  <p class="q-text">Dans la phrase : « Marie lit <em>un livre</em> passionnant », quelle est la fonction du groupe souligné ?</p>
+  <div class="options" data-correct="b">
+    <label class="option"><input type="radio" name="q12" value="a"> Sujet</label>
+    <label class="option"><input type="radio" name="q12" value="b"> Complément d'objet direct (COD)</label>
+    <label class="option"><input type="radio" name="q12" value="c"> Complément d'objet indirect (COI)</label>
+    <label class="option"><input type="radio" name="q12" value="d"> Complément du nom</label>
+  </div>
+  <div class="feedback"></div>
+</div>
+
+<!-- Q13 -->
+<div class="q-card" style="animation-delay:.65s">
+  <span class="q-num">Question 13</span>
+  <p class="q-text">Dans la phrase : « Ce cheval est <em>magnifique</em> », quelle est la fonction du mot souligné ?</p>
+  <div class="options" data-correct="d">
+    <label class="option"><input type="radio" name="q13" value="a"> Épithète du nom</label>
+    <label class="option"><input type="radio" name="q13" value="b"> Complément circonstanciel</label>
+    <label class="option"><input type="radio" name="q13" value="c"> Complément d'objet direct</label>
+    <label class="option"><input type="radio" name="q13" value="d"> Attribut du sujet</label>
+  </div>
+  <div class="feedback"></div>
+</div>
+
+<!-- Q14 -->
+<div class="q-card" style="animation-delay:.7s">
+  <span class="q-num">Question 14</span>
+  <p class="q-text">Dans la phrase : « Il parle <em>à son ami</em> », quelle est la fonction du groupe souligné ?</p>
+  <div class="options" data-correct="c">
+    <label class="option"><input type="radio" name="q14" value="a"> Complément d'objet direct</label>
+    <label class="option"><input type="radio" name="q14" value="b"> Complément circonstanciel de lieu</label>
+    <label class="option"><input type="radio" name="q14" value="c"> Complément d'objet indirect (COI)</label>
+    <label class="option"><input type="radio" name="q14" value="d"> Sujet</label>
+  </div>
+  <div class="feedback"></div>
+</div>
+
+<!-- Q15 -->
+<div class="q-card" style="animation-delay:.75s">
+  <span class="q-num">Question 15</span>
+  <p class="q-text">Dans la phrase : « Nous partons <em>demain matin</em> », quelle est la fonction du groupe souligné ?</p>
+  <div class="options" data-correct="a">
+    <label class="option"><input type="radio" name="q15" value="a"> Complément circonstanciel de temps</label>
+    <label class="option"><input type="radio" name="q15" value="b"> Attribut du sujet</label>
+    <label class="option"><input type="radio" name="q15" value="c"> Complément d'objet direct</label>
+    <label class="option"><input type="radio" name="q15" value="d"> Sujet</label>
+  </div>
+  <div class="feedback"></div>
+</div>
+
+<!-- Q16 -->
+<div class="q-card" style="animation-delay:.8s">
+  <span class="q-num">Question 16</span>
+  <p class="q-text">Dans la phrase : « La robe <em>de soie</em> est élégante », quelle est la fonction du groupe souligné ?</p>
+  <div class="options" data-correct="b">
+    <label class="option"><input type="radio" name="q16" value="a"> Complément d'objet indirect</label>
+    <label class="option"><input type="radio" name="q16" value="b"> Complément du nom</label>
+    <label class="option"><input type="radio" name="q16" value="c"> Complément circonstanciel de manière</label>
+    <label class="option"><input type="radio" name="q16" value="d"> Attribut du sujet</label>
+  </div>
+  <div class="feedback"></div>
+</div>
+
+<!-- Q17 -->
+<div class="q-card" style="animation-delay:.85s">
+  <span class="q-num">Question 17</span>
+  <p class="q-text">Dans la phrase : « Il court <em>vite</em> », quelle est la fonction du mot souligné ?</p>
+  <div class="options" data-correct="d">
+    <label class="option"><input type="radio" name="q17" value="a"> Attribut du sujet</label>
+    <label class="option"><input type="radio" name="q17" value="b"> Complément d'objet direct</label>
+    <label class="option"><input type="radio" name="q17" value="c"> Épithète</label>
+    <label class="option"><input type="radio" name="q17" value="d"> Complément circonstanciel de manière</label>
+  </div>
+  <div class="feedback"></div>
+</div>
+
+<!-- Q18 -->
+<div class="q-card" style="animation-delay:.9s">
+  <span class="q-num">Question 18</span>
+  <p class="q-text">Dans la phrase : « La <em>petite</em> fille pleure », quelle est la fonction du mot souligné ?</p>
+  <div class="options" data-correct="c">
+    <label class="option"><input type="radio" name="q18" value="a"> Attribut du sujet</label>
+    <label class="option"><input type="radio" name="q18" value="b"> Apposition</label>
+    <label class="option"><input type="radio" name="q18" value="c"> Épithète du nom</label>
+    <label class="option"><input type="radio" name="q18" value="d"> Complément circonstanciel</label>
+  </div>
+  <div class="feedback"></div>
+</div>
+
+<!-- Q19 -->
+<div class="q-card" style="animation-delay:.95s">
+  <span class="q-num">Question 19</span>
+  <p class="q-text">Dans la phrase : « <em>Sophie</em>, viens ici ! », quelle est la fonction du mot souligné ?</p>
+  <div class="options" data-correct="a">
+    <label class="option"><input type="radio" name="q19" value="a"> Apostrophe (mot en apostrophe)</label>
+    <label class="option"><input type="radio" name="q19" value="b"> Sujet du verbe</label>
+    <label class="option"><input type="radio" name="q19" value="c"> Complément d'objet direct</label>
+    <label class="option"><input type="radio" name="q19" value="d"> Apposition</label>
+  </div>
+  <div class="feedback"></div>
+</div>
+
+<!-- Q20 -->
+<div class="q-card" style="animation-delay:1s">
+  <span class="q-num">Question 20</span>
+  <p class="q-text">Dans la phrase : « Mon père, <em>médecin</em>, travaille beaucoup », quelle est la fonction du mot souligné ?</p>
+  <div class="options" data-correct="b">
+    <label class="option"><input type="radio" name="q20" value="a"> Attribut du sujet</label>
+    <label class="option"><input type="radio" name="q20" value="b"> Apposition</label>
+    <label class="option"><input type="radio" name="q20" value="c"> Épithète</label>
+    <label class="option"><input type="radio" name="q20" value="d"> Complément du nom</label>
+  </div>
+  <div class="feedback"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PARTIE 3 – QUESTIONS OUVERTES  (Q21–25)
+════════════════════════════════════════════ -->
+<div class="section-label">Partie 3 — Questions de réflexion (réponses rédigées)</div>
+
+<!-- Q21 -->
+<div class="q-card" style="animation-delay:1.05s">
+  <span class="q-num">Question 21</span>
+  <p class="q-text">Dans la phrase : « <em>Les hirondelles</em> annoncent le printemps », donnez la <strong>nature</strong> et la <strong>fonction</strong> du groupe de mots souligné.</p>
+  <textarea class="open-input" placeholder="Votre réponse…"></textarea>
+  <button class="check-open" data-answer="Nature : groupe nominal (GN). Fonction : sujet du verbe « annoncent ».">Voir la correction</button>
+  <div class="feedback"></div>
+</div>
+
+<!-- Q22 -->
+<div class="q-card" style="animation-delay:1.1s">
+  <span class="q-num">Question 22</span>
+  <p class="q-text">Dans la phrase : « Il offre <em>des fleurs</em> à sa mère », donnez la <strong>nature</strong> et la <strong>fonction</strong> du groupe souligné.</p>
+  <textarea class="open-input" placeholder="Votre réponse…"></textarea>
+  <button class="check-open" data-answer="Nature : groupe nominal (GN). Fonction : complément d'objet direct (COD) du verbe « offre ».">Voir la correction</button>
+  <div class="feedback"></div>
+</div>
+
+<!-- Q23 -->
+<div class="q-card" style="animation-delay:1.15s">
+  <span class="q-num">Question 23</span>
+  <p class="q-text">Dans la phrase : « Il chante <em>avec joie</em> », donnez la <strong>nature</strong> et la <strong>fonction</strong> du groupe souligné.</p>
+  <textarea class="open-input" placeholder="Votre réponse…"></textarea>
+  <button class="check-open" data-answer="Nature : groupe prépositionnel (GP). Fonction : complément circonstanciel de manière du verbe « chante ».">Voir la correction</button>
+  <div class="feedback"></div>
+</div>
+
+<!-- Q24 -->
+<div class="q-card" style="animation-delay:1.2s">
+  <span class="q-num">Question 24</span>
+  <p class="q-text">Expliquez la différence entre la <strong>nature</strong> d'un mot et sa <strong>fonction</strong> dans la phrase. Donnez un exemple pour chacun.</p>
+  <textarea class="open-input" placeholder="Votre réponse…"></textarea>
+  <button class="check-open" data-answer="La nature (ou classe grammaticale) est la catégorie du mot : nom, verbe, adjectif, adverbe, etc. Elle est fixe. La fonction est le rôle que joue le mot dans la phrase : sujet, COD, attribut, épithète, etc. Elle dépend du contexte. Exemple : « chat » est un nom commun (nature) et peut être sujet (fonction) dans « Le chat dort ».">Voir la correction</button>
+  <div class="feedback"></div>
+</div>
+
+<!-- Q25 -->
+<div class="q-card" style="animation-delay:1.25s">
+  <span class="q-num">Question 25</span>
+  <p class="q-text">Construisez une phrase dans laquelle un adjectif qualificatif est <strong>épithète</strong> et une autre phrase dans laquelle un adjectif qualificatif est <strong>attribut du sujet</strong>. Soulignez l'adjectif dans chaque phrase.</p>
+  <textarea class="open-input" placeholder="Votre réponse…"></textarea>
+  <button class="check-open" data-answer="Épithète : « Un grand arbre pousse dans le jardin. » (grand = épithète de « arbre »). Attribut du sujet : « Cet arbre est grand. » (grand = attribut du sujet « arbre » via le verbe « est »).">Voir la correction</button>
+  <div class="feedback"></div>
+</div>
+
+<!-- Submit -->
+<button class="btn-submit" onclick="submitAll()">✦ Corriger l'exercice (QCM) ✦</button>
+
+<!-- Score -->
+<div id="score-section" style="display:none">
+  <h2>Résultat</h2>
+  <div id="score-val">—</div>
+  <div class="progress-bar"><div class="progress-fill" id="prog" style="width:0%"></div></div>
+  <p id="score-msg"></p>
+</div>
+
+</main>
+
+<footer>
+  © Fransid – Cours de français · Exercice réalisé par <strong>Sid Khalifa</strong>
+</footer>
+
+<script>
+  // QCM correction
+  function submitAll() {
+    let correct = 0;
+    const total = 20;
+    document.querySelectorAll('.options').forEach(group => {
+      const rightVal = group.dataset.correct;
+      const chosen = group.querySelector('input:checked');
+      group.querySelectorAll('label.option').forEach(lbl => {
+        const val = lbl.querySelector('input').value;
+        if (val === rightVal) lbl.classList.add('correct');
+      });
+      const fb = group.nextElementSibling;
+      if (chosen) {
+        if (chosen.value === rightVal) {
+          correct++;
+          lbl_chosen(group, chosen.value, 'correct');
+          fb.textContent = '✓ Bonne réponse !';
+          fb.className = 'feedback show ok';
+        } else {
+          lbl_chosen(group, chosen.value, 'wrong');
+          fb.textContent = '✗ Ce n\'est pas la bonne réponse. La réponse correcte est surlignée en vert.';
+          fb.className = 'feedback show bad';
+        }
+      } else {
+        fb.textContent = '⚠ Aucune réponse sélectionnée.';
+        fb.className = 'feedback show bad';
+      }
+    });
+    const pct = Math.round(correct/total*100);
+    document.getElementById('score-val').textContent = correct + ' / ' + total;
+    document.getElementById('prog').style.width = pct + '%';
+    let msg = '';
+    if (pct >= 90) msg = '🌟 Excellent travail ! Tu maîtrises parfaitement la nature et les fonctions des mots.';
+    else if (pct >= 70) msg = '👍 Bon résultat ! Quelques révisions te permettront d\'être parfait.';
+    else if (pct >= 50) msg = '📚 Résultat moyen. Relis tes leçons sur la nature et les fonctions des mots.';
+    else msg = '💪 Continue tes efforts ! Reprends le cours et refais cet exercice.';
+    document.getElementById('score-msg').textContent = msg;
+    const sec = document.getElementById('score-section');
+    sec.style.display = 'block';
+    sec.scrollIntoView({behavior:'smooth'});
+  }
+
+  function lbl_chosen(group, val, cls) {
+    group.querySelectorAll('label.option').forEach(lbl => {
+      if (lbl.querySelector('input').value === val) lbl.classList.add(cls);
+    });
+  }
+
+  // Open questions reveal
+  document.querySelectorAll('.check-open').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const fb = btn.nextElementSibling;
+      fb.textContent = '✓ Correction : ' + btn.dataset.answer;
+      fb.className = 'feedback show ok';
+      btn.disabled = true;
+      btn.textContent = 'Correction affichée';
+      btn.style.background = '#aaa';
+    });
+  });
+</script>
+
+</body>
+</html>
